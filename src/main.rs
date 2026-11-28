@@ -57,6 +57,23 @@ fn run() -> Result<(), String> {
 
 fn ensure_prerequisites() -> Result<(), String> {
     println!(">>> Verificando prerequisitos...");
+    ensure_winget()?;
+
+    if !command_succeeds("git", &["--version"]) {
+        println!(">>> git no encontrado. Instalando con winget...");
+        winget_install("Git.Git")?;
+        prepend_to_path(r"C:\Program Files\Git\cmd");
+    } else {
+        println!(">>> git OK.");
+    }
+
+    if !command_succeeds("make", &["--version"]) {
+        println!(">>> make no encontrado. Instalando con winget...");
+        winget_install("GnuWin32.Make")?;
+        prepend_to_path(r"C:\Program Files (x86)\GnuWin32\bin");
+    } else {
+        println!(">>> make OK.");
+    }
 
     if !has_go_min_version(1, 21) {
         println!(">>> Go >= 1.21 no encontrado. Instalando con winget...");
@@ -80,6 +97,16 @@ fn ensure_prerequisites() -> Result<(), String> {
     println!(">>> npm OK.");
 
     Ok(())
+}
+
+fn ensure_winget() -> Result<(), String> {
+    if command_succeeds("winget", &["--version"]) {
+        return Ok(());
+    }
+
+    println!(">>> winget no encontrado. Intentando instalar App Installer...");
+    let ps_cmd = "Add-AppxPackage -Path 'https://aka.ms/getwinget'";
+    run_cmd(".", "powershell", &["-NoProfile", "-Command", ps_cmd])
 }
 
 fn has_go_min_version(min_major: u32, min_minor: u32) -> bool {

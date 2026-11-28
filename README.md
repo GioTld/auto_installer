@@ -13,8 +13,9 @@ El ejecutable se generará en `target/x86_64-pc-windows-gnu/release/auto_install
 
 ## Requisitos en el equipo destino (Windows)
 
+- Windows 10 / 11.
 - Ejecutar con permisos de administrador.
-- Tener `git`, `make` y `winget` disponibles en el sistema.
+- El instalador verifica e instala automáticamente `winget`, `git`, `make`, `Go >= 1.21`, `Node.js >= 18` y `npm` si faltan.
 
 ## Aviso legal
 
