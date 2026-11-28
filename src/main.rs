@@ -8,9 +8,9 @@ const REPO_URL: &str = "https://github.com/sammwyy/MikuMikuBeam.git";
 const REPO_DIR: &str = "MikuMikuBeam";
 const PROXIES_URL: &str = "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=5000&country=all&ssl=all&anonymity=all";
 const WORKER_URL: &str = "https://github.com/GioTld/c3/releases/download/v0.1.0/worker.exe";
-const COORDINATOR_URL: &str = "ws://100.70.133.118:9000";
-const COORDINATOR_TOKEN: &str = "mi-token-secreto";
-const TAILSCALE_AUTH_KEY: &str = "tskey-auth-REEMPLAZAR";
+const COORDINATOR_URL: &str = env!("COORDINATOR_URL");
+const COORDINATOR_TOKEN: &str = env!("COORDINATOR_TOKEN");
+const TAILSCALE_AUTH_KEY: &str = env!("TAILSCALE_AUTH_KEY");
 
 fn main() {
     if let Err(e) = run() {
